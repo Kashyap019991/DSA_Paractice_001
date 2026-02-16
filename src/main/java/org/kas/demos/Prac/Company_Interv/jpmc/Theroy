@@ -1,0 +1,171 @@
+Pending:
+https://leetcode.com/discuss/post/5001309/118-pascals-triangle-java-google-jp-morg-002z/
+https://leetcode.com/problems/minimum-number-of-steps-to-make-two-strings-anagram/description/
+Internal Working of a Hashmap - how to implement it using an array and a bit of discussion about load factor.
+
+
+1) Few questions that I can remember are as follows, but around 40+ questions were in her list and it felt like teacher asking it as a Viva.
+
+
+Write a spring boot application for fetching employee details on paper
+How OAuth works
+Features introduced in Java 8
+@Qualifier annotation
+Map vs Flatmap
+Functional interface with example on paper
+@mock vs @injectmock
+how to handle exceptions in controller and return proper status code
+PUT vs POST vs PATCH
+@Bean vs @Component
+@Controller vs @RestController
+@Value annotation
+Implementing role based access using spring security
+What are the 3 interfaces of spring data jpa
+maven scopes (compile, runtime, test etc )
+REST API url naming convention
+Verdict
+
+2)design a Rate Limiter
+  Got into an agrument in this, during requirement i had said I will implement the sliding window counter method (which will be an approximation) as I dont think the rate limiting needs to be completele accurate.
+
+
+Done
+
+Convert a Monolithic shopping appilication to a Microservice
+
+Q:Code Review a piece of code: There were a few APIs and you need to review it - check variable names, exception handling, using enums, reusing common code, synchronization and locking etc
+
+
+
+
+2) Variable & Method Naming: Are names intention-revealing? I'll check for "leaky abstractions" (e.g., naming a variable listFromDatabase instead of userRecords).
+Exception Handling: Are you using Standard Java Exceptions (or equivalent for your language)? I'll look for "swallowed" exceptions or generic catch (Exception e) blocks that hide bugs [1].
+Type Safety with Enums: Instead of "Magic Strings" or integers for status codes (like 0, 1, 2), I'll look for Enum implementations to ensure compile-time safety [1].
+DRY (Don't Repeat Yourself): I will identify redundant logic—like repetitive header validation or error formatting—that should be moved to a Common Utility Class or Middleware [1].
+Concurrency & Synchronization: If your API handles shared state, I'll check for synchronized blocks, ReentrantLocks, or thread-safe collections to prevent race conditions [1].
+
+3)I was given a few examples of Strings and was expected to give the output for each of the comparison.
+  The examples included typical string comparison using == and equals() method.
+
+4) Internal Working of a Hashmap - how to implement it using an array and a bit of discussion about load factor.
+
+5)What design decisions and algorithms would you choose to solve this problem if millions of users are logging into your website in a single day.
+
+6)
+1. A few pointers from my resume were discussed around - defect fixing, concurrency issues, recent technical challenges that I faced.
+2. I had to design a reusable JAR library that can be used across multiple services.
+3. How to fetch the Top K users that are logging into a website on a particular day.
+1. I was given a few examples of Strings and was expected to give the output for each of the comparison.
+The examples included typical string comparison using == and equals() method.
+The discussion naturally shifted towards String Constant Pool.
+2. Internal Working of a Hashmap - how to implement it using an array and a bit of discussion about load factor.
+3. I was given an problem statement to write a simple nested SQL query to fetch some data about employees from an Employee table.
+4. Covered a bit about my projects, a bit about my experience with Maven, Jenkins and questions around.
+
+7)
+There is a sale about to be live design a system to handle users (millions), afer all the components needed he wanted to connect the flow and provide both happy and unhappy flow and in detail what all strategies to smoothly handle such traffic (only HLD)
+8)
+What is finally block and when it is called?
+Exception propagation in java?
+How Hashmap works?
+Difference between flatMap and map?
+What is functional interface?
+Difference between @RestController and @Controller?
+Advantage of spring over spring mvc?
+Design pattern related questions?
+
+Can Java class be static?
+can Java class be final?
+Can java class be private?
+Can we override static or private or final method?
+Transaction propagation in springboot?
+Design pattern related questions? He was not satisfied with my factory design pattern code.
+Given Employee and department class, without modifying these classes how can we establise relationship between these two, so that department can hold all of its employees and we can return all of its employee given department object.
+He asked sql query to return list of all department with zero employee?
+
+8)
+Improve the system design of Google Drive-like system
+I was given a skeleton of the basic components like load balancer, file fetching service, user service, S3 DB. I had to add/optimize the components needed to make the system robust and scalable.
+
+There was a big chunk of code which just works in production, but will have very bad coding standard.
+Concepts involved: OOPs, static, volatile, basic code writing standards
+
+
+Comparison: Bad vs. Standard Practice
+Feature 	Bad Standard (Production "Hack")	Good Standard (Clean Code)
+State	Global/Static variables for convenience.	Dependency Injection and Instance variables.
+Concurrency	Random volatile or synchronized blocks.	Immutable objects and java.util.concurrent tools.
+Structure	Deep inheritance hierarchies (Fragile Base Class).	Composition over Inheritance.
+Visibility	Everything is public for easy access.	Strict use of private and protected (Information Hiding).
+
+To fix the issues above, professional standards lean on specialized tools and design patterns.
+Atomic Variables (e.g., AtomicInteger):
+These use a CPU trick called Compare-And-Swap (CAS).
+They provide true atomicity (the ++ happens in one step) without the heavy performance cost of a lock.
+Immutable Objects:
+An object that cannot be changed after creation (like Java's String) is inherently thread-safe.
+Why they are "Secret Weapons": Since the state never changes, multiple threads can read it simultaneously without any locks or synchronized keywords.
+Concurrent Collections:
+Instead of synchronizing a standard HashMap, use ConcurrentHashMap from the java.util.concurrent package. It uses lock-striping to allow multiple threads to read and write different parts of the map at the same time.
+
+
+9)
+There was an e-commerce website for a clothing merchant. Due to a sale, the number of people purchasing through the website increased. So, we had to design a system that could handle 50x the traffic.
+
+
+Regardless of the monolith vs. microservices debate, a 50x jump requires these specific "safety nets":
+Component 	Purpose
+Load Balancer	Distributes incoming traffic across multiple instances of your services.
+CDN (Content Delivery Network)	Offloads images and CSS from your servers to edge locations.
+Read Replicas	Creates copies of your database to handle the massive surge in "browsing" (Read) traffic.
+Queueing	If the purchase volume is too high, use a queue to process orders at a steady pace rather than crashing the DB.
+
+10)
+Write a spring boot application for fetching employee details on paper
+How OAuth works
+Features introduced in Java 8
+@Qualifier annotation
+Map vs Flatmap
+Functional interface with example on paper
+@mock vs @injectmock
+how to handle exceptions in controller and return proper status code
+PUT vs POST vs PATCH
+@Bean vs @Component
+@Controller vs @RestController
+@Value annotation
+Implementing role based access using spring security
+What are the 3 interfaces of spring data jpa
+maven scopes (compile, runtime, test etc )
+REST API url naming convention
+Verdict
+
+
+OA
+
+String related sliding window
+DP question involving weights
+
+
+Behavioural Ques
+There were Few Questions related to Java, Behavioral Questions and a Code Review.
+
+
+Why do you want to join JPMC
+
+What did you find in the job description that made you apply
+
+Time when you faced a performance issue in your current project.
+
+Challenging task you handled alone in your team.
+
+Time when you had to choose between 2 options.
+
+Overall your project related questions.
+
+Syncronization and Locking related basic question, ConcurrentHashMap
+
+Exceptions/Runtime Exceptions
+
+Code Rewiew for a class which stores account,balance in a map, and had methods to update balance after a transaction and get that balance.
+
+

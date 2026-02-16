@@ -1,0 +1,56 @@
+sql query based on 2 tables Employee and Salary where I need to find employees which don't have salary rows in Salary table.
+SELECT e.*
+FROM Employee e
+LEFT JOIN Salary s ON e.EmployeeID = s.EmployeeID
+WHERE s.EmployeeID IS NULL;
+
+
+
+Asked question around saving Employee object as key in HashMap (hashcode + equals)
+
+
+write sql query where there is one employee table which has empid, name, managerid column.
+managerid column has one of the employee ids (because managers are also employees).
+Write a query to print those manager names who has more than 5 subordinates.
+employee e
+empid 	name	managerid
+100	Alice (CEO)	NULL
+101	Bob			100
+102	Charlie		101
+103	David		101
+104	Eve			101
+105	Frank		101
+106	Grace		101
+107	Hank		101
+108	Ivy			102
+
+manager m
+empid 	name	managerid
+100	Alice (CEO)	NULL
+101	Bob			100
+102	Charlie		101
+103	David		101
+104	Eve			101
+105	Frank		101
+106	Grace		101
+107	Hank		101
+108	Ivy			102
+
+select e.name from Employee e where e.empid IN (
+	select m.managerid from Employee m where managerid is NOT NULL Group By managerid Having Count(*) >5
+)
+
+
+Mine query
+SELECT e.name
+FROM Employee e
+JOIN Employee m ON e.empid = m.managerid
+GROUP BY m.mabnagerid
+HAVING COUNT(m.managerid) > 5;
+
+Gpt query
+SELECT e.name
+FROM Employee e
+JOIN Employee m ON e.empid = m.managerid
+GROUP BY e.empid, e.name
+HAVING COUNT(m.empid) > 5;

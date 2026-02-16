@@ -49,6 +49,7 @@ public class HashMapExample {
         studentGrades.put(s2, "B");
 
         System.out.println("Grade for Alice (s1): " + studentGrades.get(s1));
+        System.out.println("Grade for Alice (s2): " + studentGrades.get(s2));
         System.out.println("Grade for Alice (s3): " + studentGrades.get(s3)); // Retrieves correctly due to equals() and hashCode()
     }
 }
