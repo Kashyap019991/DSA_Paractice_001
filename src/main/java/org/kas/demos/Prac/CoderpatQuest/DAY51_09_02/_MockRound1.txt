@@ -1,0 +1,33 @@
+intenal assesment Mock 1
+
+//list implemarntation/
+//springbootapplication annotation    ->@Configuration, @EnableAutoConfiguration,@ComponentScan
+//bean scope
+//list and set differrences
+
+Find the smallest number in array that has been rotated
+For example - Array {3,4,5,6,1,2} returns 1
+
+You have an integer array and startIndex.
+Starting from arr[startIndex], follow each element to the index it points to. 
+Continue to do this until you find a cycle. 
+Return the length of the cycle. If no cycle is found return -1
+Example {1, 2, 0} startIndex = 0
+
+sql:
+User(user_id,name,address)
+Orders(oreder_id,user_id,amount)
+uses name with no.Orders
+select name, count(user_id) from User u left join Orders o ON u.user_id = o.userid group by oreder_id;
+
+
+CREATE TABLE Employee (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50),
+    ManagerID INT
+);
+Manager TABLE
+	managerId ,managerName
+write SQL query To retrieve each employee's name and their corresponding manager's name
+
+select EmployeeName,managerName from Employee e left join manager m ON e.ManagerID=o.managerId;

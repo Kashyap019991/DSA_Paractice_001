@@ -1,0 +1,124 @@
+Prep
+
+disaster recovery in aws
+sqs
+find kth smallest element in arra with out using default sort method in java using merge sort
+functional interface? allowed one method
+method referencing : static method can call --> wrong
+immutable object
+string builder and string buffer --> string buffer thread safety -->wrong
+StringBuilder is not synchronized, which means it is not thread-safe. Multiple threads can access and modify a StringBuilder instance concurrently,
+pass by value and pass by reference in java --> java pass by value --> wrong 
+is it possible to remove element from list element in java --> wrong
+
+synchronized hm , concurrent hm -->corr 
+
+null key /value in hm or concurrent hm --> wrong , single null key in hm, key can not be null in chm
+Feature							HashMap			ConcurrentHashMap	SynchHm
+Null Keys					Allowed (single)		Not Allowed		Allowone
+Null Values					Allowed				Not Allowed		Allow
+
+Future and completable future
+Executer service
+can we use with executor with completable future
+completable future supply async and thenapply
+java memory model
+	Metaspace (or PermGen in older Java versions):
+	Direct Memory (Off-Heap Memory):
+	Native Libraries: hidden
+	JVM Internal Data Structures:
+Garbage collection
+memory leak
+spring and soring boot
+spring boot without tomcat server
+@component and @configuration -> check
+dep injection:
+why @autowired instead of new 
+bean life cycle in spring
+when circular dependency injection in spring --> check
+authentication and authorization
+is it possible to know who the user is in spring boot 
+@authenticationprincipal in spring boot--> check
+can we store jwt token
+disadvantage of microservices
+jwt stateless or stateful?
+static proxy , dyna,ic proxy, reverse proxy
+apigate way
+http call synchronous of asynchronus
+why are we using queues instead of http call
+consumer group in kafka
+auto balancing of spring boot
+optimize query
+sharding
+
+sql query
+Write a query to find duplicate records in a table based on email.
+ 
+	Input -> 
+
+		emp_id	name	email
+
+			1	John	john@abc.com
+
+			2	Jane	jane@abc.com
+
+			3	Mike	mike@abc.com
+
+			4	Alex	john@abc.com
+
+			5	Sarah	jane@abc.com
+
+	Output -> 
+
+		email			duplicate_count
+
+		john@abc.com		2
+
+		jane@abc.com		2
+SELECT Email, COUNT(*)
+FROM YourTableName
+GROUP BY Email
+HAVING COUNT(*) > 1;
+
+
+
+
+
+a) What is time complexity ?
+https://www.youtube.com/watch?v=9TlHvipP5yA&list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O&index=6
+
+b) java8 practice
+https://javaconceptoftheday.com/solving-real-time-queries-using-java-8-features-employee-management-system/
+
+b) spring related links
+
+https://www.digitalocean.com/community/tutorials/spring-annotations
+
+https://frontegg.com/blog/oauth-grant-types
+
+https://bootcamptoprod.com/spring-interceptors-vs-filters-ultimate-comparison/
+https://medium.com/@burakkocakeu/spring-security-oauth-and-jwt-fa7a893a6123
+https://developer.okta.com/blog/2017/06/21/what-the-heck-is-oauth
+
+https://www.marcobehler.com/guides/spring-security
+
+https://swagger.io/specification/
+
+https://www.baeldung.com/spring-data-jpa-pagination-sorting
+
+https://www.baeldung.com/spring-transactional-propagation-isolation
+
+https://www.edureka.co/blog/interview-questions/spring-interview-questions/
+
+c) Concurrency video - Concurrency - https://lion.app.box.com/folder/225930690372?s=j4595if8iwm325dqo3sl2r6y0lyy1imp 
+
+d) DB Related Links 
+Transaction Isolation -
+https://www.postgresql.org/docs/current/transaction-iso.html
+
+https://learnsql.com/blog/count-join-sql/
+
+https://www.sqlservertutorial.net/sql-server-window-functions/sql-server-dense_rank-function/
+
+
+

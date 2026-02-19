@@ -1,0 +1,130 @@
+
+Java Fundamental Concepts:
+HashMap Internals scenario based coding question->Need to Go through  hashcode contract --> need go through
+MultiThread: Scenario Executor Framework, callable runnable --> go through  , fixed and cachedthreadpool --> need go through,
+ re-enrant and synchronized --> good
+
+Microservices -->
+saga pattern choreography and orrchestrator -> need go throgh,
+Api gateway -> good, jwt token--> good,
+
+--which issue solves circuit breaker solved--> need , bulk head--> go through
+
+bean creation ->  need to go through
+spring boot--> @component and @configuration --> go through , scope of bean --> need to go through
+req & proptotype -> go through,  n+1 query problem hibernate , lazy loading-->  go through ,
+
+design pattern -> scenario based payment strateegy -> good, when builder , factory-->  go through
+
+HashMap<Employee, String> map = new HashMap<>();
+
+Employee e1 = new Employee(1, "John");
+
+Employee e2 = new Employee(1, "John");
+
+map.put(e1, "Developer");
+
+System.out.println(map.get(e2));
+
+class Employee {
+
+    int id; String name;
+
+    @Override
+
+    public boolean equals(Object o) {
+
+        if (this == o) return true;
+
+        if (!(o instanceof Employee)) return false;
+
+        Employee e = (Employee) o;
+
+        return id == e.id && Objects.equals(name, e.name);
+
+    }
+
+}
+Output of map.get(e2)?  null
+Fix this null o/p
+@Override
+public int hashCode() {
+    return Objects.hash(id, name);
+}
+
+
+
+null
+What is Executor Framework
+3.) Difference between submit and execute given diffs then asked for any other
+difference
+4.) Difference between Runnable and Callable. Apart from executor service how we can
+call callable (Using Completable Future)
+5.) How shared resources get accessed in multi-threaded environment (Synchronization
+and Lock Framework)
+6.) What is re-entrant Lock How it works
+
+8.) Performance wise which is preferred
+9.) What is volatile keyword how it works
+10.) Working of hash map
+11.) Contract between hash() and equals() , why its mandatory to implement both
+we are doing one.
+
+
+Microservices
+why need microservice
+hat is disadvantage of ms
+design pattern saga , crt breaker
+
+Spring / Spring boot
+
+
+spring and soring boot
+spring boot without tomcat server
+@component and @configuration -> check
+
+why @autowired instead of new
+bean life cycle in spring
+when circular dependency injection in spring --> check
+
+Project & Architecture
+
+
+SQL
+User(user_id,name,address)
+Orders(oreder_id,user_id,amount)
+uses name with no.Orders
+select name, count(user_id) from User u left join Orders o ON u.user_id = o.userid group by user_id;
+
+
+CREATE TABLE Employee (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50),
+    ManagerID INT
+);
+Manager TABLE
+	managerId ,managerName
+write SQL query To retrieve each employee's name and their corresponding manager's name
+
+SELECT
+    e.EmployeeName,
+    m.managerName
+FROM Employee e
+INNER JOIN Manager m
+    ON e.ManagerID = m.managerId;
+
+System Design
+	bookmyshow: fr and nfr
+
+
+	aws: stpes to connect s3 via java:
+		ECS & bean stalk: go through
+		cloudwatch: use: good
+		IAM: good
+		vpc:
+
+
+
+
+
+

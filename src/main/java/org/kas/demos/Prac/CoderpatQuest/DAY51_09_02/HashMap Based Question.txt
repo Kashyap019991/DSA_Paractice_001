@@ -1,0 +1,139 @@
+HashMap<Employee, String> map = new HashMap<>();
+
+Employee e1 = new Employee(1, "John");
+
+Employee e2 = new Employee(1, "John");
+ 
+map.put(e1, "Developer");
+
+System.out.println(map.get(e2));
+ 
+class Employee {
+
+    int id; String name;
+
+    @Override
+
+    public boolean equals(Object o) {
+
+        if (this == o) return true;
+
+        if (!(o instanceof Employee)) return false;
+
+        Employee e = (Employee) o;
+
+        return id == e.id && Objects.equals(name, e.name);
+
+    }
+
+}
+
+ 
+Output of map.get(e2)?
+ 
+Even though equals() says both keys are equal, different hash codes cause them to be stored in different buckets.
+ 
+If you override equals() but NOT hashCode(), will the lookup still work?
+ 
+What happens if you override hashCode() but NOT equals()?
+ 
+@Override
+
+public int hashCode() {
+
+    return id;
+
+}
+
+ 
+Two different Employee objects with the same id will go into the same bucket (same hash),
+
+but equals() (from Object) still compares references → get() fails.
+Same bucket ≠ equality unless equals() agrees.
+ 
+What if hashCode() uses mutable fields (like name), and you change them after inserting into the map?
+Employee e = new Employee(1, "John");
+
+map.put(e, "Developer");
+ 
+e.name = "Mike"; // mutate after insert
+
+System.out.println(map.get(e));
+
+ 
+Changing name changes the hashCode() → key’s bucket changes,
+
+but the map doesn’t rehash existing entries → can’t find it anymore.
+Never use mutable fields in equals()/hashCode() if the object will be used as a key in HashMap.
+ 
+Two different Employees have same hashCode() but are not equal. What happens?
+Employee e1 = new Employee(1, "John");
+
+Employee e2 = new Employee(2, "Mike");
+ 
+@Override
+
+public int hashCode() {
+
+    return 1; // bad hashCode, same for all
+
+}
+
+ 
+Both can exist in map — they’ll go in the same bucket.
+Performance degrades (more collisions).
+But logically still works — equals() breaks ties.
+ 
+What if equals() considers only id, but hashCode() uses both id and name?
+@Override
+
+public boolean equals(Object o) {
+
+    Employee e = (Employee) o;
+
+    return id == e.id;
+
+}
+
+@Override
+
+public int hashCode() {
+
+    return Objects.hash(id, name);
+
+}
+
+Two Employees with same id but different name → equals() true but different hashCode() values.
+Contract violated!
+HashMap may fail to find the key even though logically equal.
+Fields used in equals() must also be used in hashCode().
+ 
+What if you use Employee as key in HashMap and override equals() and hashCode() using id only, but later Employee IDs can change?
+Once inserted, if you mutate the id, the entry becomes unreachable.
+map.get() fails because hashCode() points to a different bucket.
+Keys in HashMap should be immutable or at least have immutable fields that affect equality.
+ 
+What happens if you subclass Employee and override equals() differently?
+class Manager extends Employee {
+
+    int teamSize;
+
+    @Override
+
+    public boolean equals(Object o) {
+
+        return super.equals(o) && teamSize == ((Manager)o).teamSize;
+
+    }
+
+}
+
+ 
+If you compare Employee and Manager, equals() may become non-symmetric:
+emp.equals(manager) → true
+manager.equals(emp) → false
+
+Ensure equals() remains symmetric and consistent across class hierarchies.
+
+
+ 
