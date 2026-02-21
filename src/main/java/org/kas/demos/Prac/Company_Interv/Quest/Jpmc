@@ -1,0 +1,99 @@
+Thread
+
+List<Integer> nums ={1,2,3,4};
+
+using stream, print odd
+
+nums.stream().filter(a ->(a%2 !=0)).collect(Collectors.toList());
+
+static class Clz{
+	String inp;
+
+	clz(String inp){
+		this.inp=inp;
+	}
+
+
+
+
+}
+new Clz("abc").equals(new Clz("abc"));
+
+void equals(){
+		if(o1 != null) {
+		return o.inp.equals(o1.inp);
+		}
+	}
+
+	voild hashcode(){
+		return (o1.inp) ;
+	}
+
+
+final List<Integer> inp = new ArrayList<>();
+inp.add();
+
+virtual thread example
+
+Thread virtualThread =  Thread.ofVirtual().start(() ->{
+    Sysout("Running virtual Thread");
+    })
+
+    virtualTread.join();
+
+ 3)
+optimistic pessimistic lock,
+Concept: "Assume everything will be fine." No actual database locks are held during readin
+
+@Entity
+public class Product {
+    @Id private Long id;
+    private int stock;
+
+    @Version // Automatically managed by Hibernate
+    private int version;
+}
+
+
+// Service execution
+// If Thread B updates between find and save, Thread A throws OptimisticLockException
+Product p = repository.findById(1L).get();
+p.setStock(p.getStock() - 1);
+repository.save(p);
+
+
+2. Pessimistic Locking
+Concept: "Assume the worst." The database places an exclusive lock on the record as soon as it is read, preventing any other user from even reading (or modifying) it until the transaction finishes.
+// Repository using @Lock
+public interface ProductRepository extends JpaRepository<Product, Long> {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    Optional<Product> findByIdForUpdate(Long id);
+}
+
+
+// Service execution
+@Transactional
+public void purchase(Long id) {
+    // Thread A locks the row; Thread B must wait here until A commits
+    Product p = repository.findByIdForUpdate(id).get();
+    p.setStock(p.getStock() - 1);
+    repository.save(p);
+}
+
+4)
+how to handle transaction roll back between multiple microservice
+
+1. The Saga Pattern (Recommended)
+The Saga pattern breaks a large distributed transaction into a sequence of small local transactions. If any step fails, the system executes compensating transactions—explicit "undo" operations—for every step that already succeeded.
+Medium
+Medium
+ +3
+Choreography (Event-Based): Services communicate via events (e.g., Kafka/RabbitMQ). When Service A finishes, it emits a Success event that Service B listens to. If Service B fails, it emits a Failure event, and Service A listens to that to trigger its "undo" logic.
+Orchestration (Centralized): A central "Orchestrator" service (or a platform like Temporal.io or Camunda) manages the flow. It calls each service in order and, upon any failure, sends explicit commands to all previous services to roll back
+
+
+
+how to do junit for microservice calling another microservice
+
+
+how grpc bidirectional end
